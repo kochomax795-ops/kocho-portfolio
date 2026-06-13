@@ -1,0 +1,30 @@
+{
+  "name": "kocho-portfolio",
+  "version": "1.0.0",
+  "description": "Professional portfolio website for Kocho Max — Full-Stack Developer & Software Engineer",
+  "author": {
+    "name": "Kocho Max",
+    "email": "kochomax759@gmail.com",
+    "url": "https://github.com/kochomax795-op"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kochomax795-op/kocho-portfolio.git"
+  },
+  "homepage": "https://kochomax795-op.github.io/kocho-portfolio/",
+  "license": "MIT",
+  "keywords": [
+    "portfolio",
+    "full-stack",
+    "developer",
+    "react",
+    "node.js",
+    "mobile",
+    "web",
+    "uganda",
+    "software-engineer"
+  ],
+  "scripts": {
+    "start": "open index.html"
+  }
+}

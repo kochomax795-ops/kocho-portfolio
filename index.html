@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kocho Max — Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--surface:#f8fafc;--ink:#222222;--ink-muted:#475569;--ink-faint:#6b7280;
+  --line:#e5e7eb;--accent:#1d4ed8;--accent-soft:#eff6ff;--accent-dark:#1e40af;
+  --nav-bg:rgba(255,255,255,0.98);
+}
+[data-theme="dark"]{
+  --bg:#0f172a;--surface:#111827;--ink:#f8fafc;--ink-muted:#cbd5e1;--ink-faint:#94a3b8;
+  --line:rgba(148,163,184,0.16);--nav-bg:rgba(15,23,41,0.95);
+  --accent:#60a5fa;--accent-soft:rgba(96,165,250,.14);--accent-dark:#3b82f6;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .3s,color .3s}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:padding .3s,background .3s}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.18em;color:var(--accent);text-decoration:none;text-transform:uppercase}
+.nav-logo span{color:var(--ink-muted)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);text-decoration:none;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-links a:hover{color:var(--accent-dark)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.theme-btn{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);background:none;border:1px solid var(--line);padding:.4rem .9rem;border-radius:999px;cursor:pointer;transition:all .2s}
+.theme-btn:hover{color:var(--accent-dark);border-color:var(--accent)}
+.hero-outer{max-width:1100px;margin:0 auto;position:relative;overflow:hidden}
+.hero-wm{position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-family:'Space Grotesk',sans-serif;font-size:30vw;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(37,99,235,.1);pointer-events:none;user-select:none;z-index:0}
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 340px;gap:4rem;align-items:center;padding:9rem 4rem 6rem;position:relative}
+.hero-left{position:relative;z-index:1}
+.hero-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;opacity:0;animation:sIn .6s .1s forwards}
+.profile-photo-wrapper{max-width:180px;width:180px;height:180px;margin-bottom:1rem;overflow:hidden;border-radius:999px;border:2px solid rgba(37,99,235,.18);box-shadow:0 20px 60px rgba(37,99,235,.12);}
+.profile-photo{display:block;width:100%;height:100%;object-fit:cover}
+.eline{width:32px;height:1px;background:var(--accent)}
+.etext{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-dark)}
+.hero-name{font-family:'Space Grotesk',sans-serif;font-size:clamp(3.2rem,6.5vw,6.4rem);font-weight:700;line-height:.95;letter-spacing:-.03em;color:var(--ink);margin-bottom:.35rem;opacity:0;animation:sIn .7s .2s forwards}
+.hero-name .last{color:var(--accent);display:block}
+.hero-title{font-family:'Inter',sans-serif;font-size:clamp(1rem,2vw,1.35rem);font-weight:500;letter-spacing:.04em;color:var(--ink-muted);margin-bottom:2rem;opacity:0;animation:sIn .7s .35s forwards}
+.hero-desc{font-size:15px;font-weight:400;color:var(--ink-muted);max-width:520px;line-height:1.9;margin-bottom:3rem;opacity:0;animation:sIn .7s .5s forwards}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:sIn .7s .65s forwards}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 2rem;font-size:13px;font-family:'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;cursor:pointer;border:none;transition:all .25s}
+.btn-gold{background:var(--accent);color:#ffffff;font-weight:700}
+.btn-gold:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,.18)}
+.btn-ghost{background:transparent;color:var(--accent);border:1px solid rgba(37,99,235,.35)}
+.btn-ghost:hover{background:rgba(37,99,235,.1);border-color:var(--accent-dark);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--ink-muted);border:1px solid var(--ink-faint)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+.hero-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:1px;opacity:0;animation:fUp .8s .8s forwards}
+.stat-block{background:var(--surface);border:1px solid var(--line);padding:1.75rem 2rem;position:relative;overflow:hidden;transition:border-color .2s}
+.stat-block:hover{border-color:var(--accent)}
+.stat-block::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
+.stat-block:hover::before{transform:scaleY(1)}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:700;color:var(--accent-dark);line-height:1;margin-bottom:.3rem}
+.stat-label{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.hero-badge{padding:1.1rem 1.25rem;background:rgba(15,23,41,.05);border:1px solid rgba(148,163,184,.2)}
+.badge-line{font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:.3rem}
+.badge-val{font-size:13px;color:var(--ink-muted);font-weight:300}
+.s-avail{display:inline-flex;align-items:center;gap:.45rem;font-size:13px;color:#22c55e}
+.s-avail::before{content:'';width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
+.sw{max-width:1100px;margin:0 auto;padding:6rem 4rem;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2rem;margin-bottom:4rem}
+.sh-num{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark)}
+.sh-title{font-family:'Space Grotesk',sans-serif;font-size:2.6rem;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.sh-line{height:1px;background:var(--line)}
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:6rem;align-items:start}
+.about-text p{font-size:15px;color:var(--ink-muted);line-height:1.9;margin-bottom:1.4rem;font-weight:300}
+.about-text p strong{color:var(--ink);font-weight:500}
+.atbl{display:flex;flex-direction:column}
+.trow{display:flex;flex-direction:column;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.trow:first-child{border-top:1px solid var(--line)}
+.tlbl{font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.3rem}
+.tval{font-size:14px;font-weight:500;color:var(--ink)}
+.tval a{color:var(--accent);text-decoration:none}
+.tval a:hover{text-decoration:underline}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--line)}
+.sc{background:var(--surface);padding:2rem 1.75rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s;position:relative;overflow:hidden}
+.sc:hover{background:rgba(37,99,235,.06)}
+.sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.sc:hover::after{transform:scaleX(1)}
+.sc-cat{font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:.6rem}
+.sc-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:1.1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font-size:11px;padding:3px 10px;background:rgba(248,250,252,.9);color:var(--ink-muted);border:1px solid var(--line);border-radius:1px;font-family:'Inter',sans-serif;letter-spacing:.04em;transition:all .2s;cursor:default}
+.tag:hover{background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.3);color:var(--accent-dark)}
+.plist{display:flex;flex-direction:column}
+.pc{display:grid;grid-template-columns:80px 1fr auto;gap:2.5rem;align-items:start;padding:3rem 0;border-bottom:1px solid var(--line);position:relative;transition:all .3s}
+.pc:first-child{border-top:1px solid var(--line)}
+.pc::before{content:'';position:absolute;left:-4rem;right:-4rem;top:0;bottom:0;background:rgba(15,23,41,0);transition:background .3s;pointer-events:none}
+.pc:hover::before{background:rgba(37,99,235,.06)}
+.p-num{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.12em;color:var(--ink-faint);padding-top:.3rem;transition:color .2s}
+.pc:hover .p-num{color:var(--accent-dark)}
+.pb{position:relative;z-index:1}
+.p-name{font-family:'Space Grotesk',sans-serif;font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:.65rem;letter-spacing:-.02em;transition:color .2s}
+.pc:hover .p-name{color:var(--accent)}
+.p-desc{font-size:14px;color:var(--ink-muted);line-height:1.8;margin-bottom:1rem;font-weight:300;max-width:580px}
+.p-stack{display:flex;flex-wrap:wrap;gap:.4rem}
+.pm{position:relative;z-index:1;text-align:right;padding-top:.3rem}
+.p-status{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.p-status.active{color:#22c55e}
+.p-status.done{color:var(--ink-faint)}
+.p-status.wip{color:var(--accent)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.c-head{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;color:var(--ink);margin-bottom:1.2rem}
+.c-head em{font-style:normal;color:var(--accent)}
+.c-sub{font-size:14px;color:var(--ink-muted);line-height:1.85;font-weight:300;margin-bottom:2rem}
+.clinks{display:flex;flex-direction:column}
+.clink{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1rem;margin:0 -1rem;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:all .25s;border-radius:2px}
+.clink:first-child{border-top:1px solid var(--line)}
+.clink:hover{background:rgba(37,99,235,.08);padding-left:1.5rem;color:var(--accent-dark)}
+.cl-l{display:flex;flex-direction:column;gap:.15rem}
+.cl-name{font-size:15px;font-weight:500}
+.cl-h{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.06em;color:var(--ink-faint)}
+.cl-a{font-size:20px;color:var(--ink-faint);transition:all .2s}
+.clink:hover .cl-a{transform:translateX(5px);color:var(--accent-dark)}
+footer{max-width:1100px;margin:0 auto;padding:2rem 4rem 3rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+.fl{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.08em;color:var(--ink-faint)}
+.fl strong{color:var(--accent-dark)}
+.fr{font-family:'Inter',sans-serif;font-size:11px;color:var(--ink-faint)}
+.fr span{color:var(--accent-dark)}
+@keyframes sIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}.nav-links{display:none}
+  #hero{grid-template-columns:1fr;padding:8rem 1.5rem 4rem}
+  .hero-right{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:3rem}
+  .hero-badge{grid-column:1/-1}.hero-wm{font-size:50vw;right:-20px}
+  .sw{padding:5rem 1.5rem}
+  .about-grid,.cgrid{grid-template-columns:1fr;gap:3rem}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .pc{grid-template-columns:48px 1fr}.pm{grid-column:2;text-align:left}
+  .sh-title{font-size:2rem}
+  footer{padding:2rem 1.5rem;flex-direction:column;gap:.5rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">KM<span> &#xB7; AJIJIM TECH</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="theme-btn" id="themeToggle">Light</button>
+</nav>
+
+<div class="hero-outer">
+  <div class="hero-wm">KM</div>
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="eline"></div>
+        <span class="etext">BSc Computer Science &#xB7; UCU Mukono &#xB7; Uganda</span>
+      </div>
+      <div class="profile-photo-wrapper reveal">
+        <img class="profile-photo" id="profilePhoto" src="profile.jpg" alt="Kocho Max profile photo">
+      </div>
+      <h1 class="hero-name">Kocho <span class="last">Max.</span></h1>
+      <p class="hero-title">Full-Stack Developer &amp; Software Engineer</p>
+      <p class="hero-desc">
+        First-year BSCS student at Uganda Christian University building production-grade software under
+        <strong style="color:var(--accent)">AJIJIM TECH SOLUTIONS LTD</strong> &#x2014; from music streaming platforms
+        to emergency response apps and real-time communication tools. I deliver practical systems,
+        networking, and software solutions that solve real-world problems.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-gold">View Projects &#x2192;</a>
+        <a href="max kocho.cv" download class="btn btn-ghost">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-block"><div class="stat-num">6+</div><div class="stat-label">Projects Shipped</div></div>
+      <div class="stat-block"><div class="stat-num">3</div><div class="stat-label">Tech Domains</div></div>
+      <div class="stat-block"><div class="stat-num">Y1</div><div class="stat-label">BSCS &#xB7; 2025 Cohort</div></div>
+      <div class="hero-badge"><div class="badge-line">Developer Brand</div><div class="badge-val">AJIJIM TECH SOLUTIONS LTD</div></div>
+      <div class="hero-badge"><div class="badge-line">Status</div><div class="badge-val"><span class="s-avail">Open to collaborations</span></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="sw" id="about">
+  <div class="sh reveal"><span class="sh-num">01 &#x2014; About</span><h2 class="sh-title">Who I Am</h2><div class="sh-line"></div></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I’m a motivated and disciplined Bachelor of Science in Computer Science student at Uganda Christian University, with a strong academic foundation and growing experience in programming, systems development, and networking. I am passionate about solving real-world problems through technology and becoming an innovative software developer.</p>
+      <p>I&#x2019;m <strong>Kocho Max</strong>, a software developer and first-year BSCS student at Uganda Christian University, main campus Mukono. I build across the full stack &#x2014; React Native mobile apps, Node.js/Express backends, MySQL databases, and real-time systems with Socket.io.</p>
+      <p>Under my developer brand <strong>AJIJIM TECH SOLUTIONS LTD</strong>, I&#x2019;ve shipped multiple projects including a music streaming SaaS, a WhatsApp-style real-time messaging app, and an emergency medical services platform built for the Ugandan market.</p>
+      <p>I&#x2019;m also active in software at the Nabilatuk Youth Computer Lab, engaged in penetration testing, and currently completing a Cisco Packet Tracer hierarchical network topology with VLANs and L3 switching.</p>
+    </div>
+    <div class="atbl reveal d2">
+      <div class="trow"><span class="tlbl">University</span><span class="tval">Uganda Christian University</span></div>
+      <div class="trow"><span class="tlbl">Campus</span><span class="tval">Mukono Main Campus</span></div>
+      <div class="trow"><span class="tlbl">Programme</span><span class="tval">BSc Computer Science</span></div>
+      <div class="trow"><span class="tlbl">Nationality</span><span class="tval">Ugandan</span></div>
+      <div class="trow"><span class="tlbl">Address</span><span class="tval">Lokapel Village, Kaloya Parish, Nabilatuk Sub-county, Nabilatuk District</span></div>
+      <div class="trow"><span class="tlbl">Developer Brand</span><span class="tval">AJIJIM TECH SOLUTIONS LTD</span></div>
+      <div class="trow"><span class="tlbl">GitHub</span><span class="tval"><a href="https://github.com/kochomax795-op" target="_blank">kochomax795-op</a></span></div>
+      <div class="trow"><span class="tlbl">Email</span><span class="tval"><a href="mailto:kochomax759@gmail.com">kochomax759@gmail.com</a></span></div>
+      <div class="trow"><span class="tlbl">Phone</span><span class="tval">+256 781 418 243</span></div>
+      <div class="trow"><span class="tlbl">Location</span><span class="tval">Nabilatuk, Uganda</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="sw" id="education">
+  <div class="sh reveal"><span class="sh-num">02 &#x2014; Education</span><h2 class="sh-title">Academic Journey</h2><div class="sh-line"></div></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>My academic path is rooted in disciplined study and practical software learning. I am currently pursuing a Bachelor of Science in Computer Science at Uganda Christian University after completing the Higher Education Certificate in 2024, and I continue to strengthen my foundation through projects, networking, and systems development.</p>
+    </div>
+    <div class="atbl reveal d2">
+      <div class="trow"><span class="tlbl">2025–Present</span><span class="tval">BSc Computer Science, Uganda Christian University</span></div>
+      <div class="trow"><span class="tlbl">2024</span><span class="tval">Higher Education Certificate, Uganda Christian University</span></div>
+      <div class="trow"><span class="tlbl">2022–2023</span><span class="tval">A-Level, Budaka Universal College</span></div>
+      <div class="trow"><span class="tlbl">2020–2021</span><span class="tval">O-Level, Apostles of Jesus Seminary</span></div>
+      <div class="trow"><span class="tlbl">2017–2019</span><span class="tval">O-Level Studies, St. Mary’s Seminary Nadiket</span></div>
+      <div class="trow"><span class="tlbl">2009–2016</span><span class="tval">Primary Education, Nabilatuk Township Primary School</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="sw" id="skills">
+  <div class="sh reveal"><span class="sh-num">03 &#x2014; Skills</span><h2 class="sh-title">What I Build With</h2><div class="sh-line"></div></div>
+  <div class="skills-grid">
+    <div class="sc reveal"><div class="sc-cat">Frontend</div><div class="sc-title">Web &amp; Mobile UI</div><div class="tags"><span class="tag">React</span><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">HTML/CSS</span><span class="tag">Tailwind</span><span class="tag">JavaScript</span></div></div>
+    <div class="sc reveal d1"><div class="sc-cat">Backend</div><div class="sc-title">Server &amp; APIs</div><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">REST APIs</span><span class="tag">JWT Auth</span><span class="tag">Socket.io</span><span class="tag">Firebase</span><span class="tag">WebRTC</span></div></div>
+    <div class="sc reveal d2"><div class="sc-cat">Database</div><div class="sc-title">Data &amp; Storage</div><div class="tags"><span class="tag">MySQL</span><span class="tag">Sequelize</span><span class="tag">Firebase RTDB</span><span class="tag">SQL</span><span class="tag">Normalization</span></div></div>
+    <div class="sc reveal"><div class="sc-cat">Networking</div><div class="sc-title">Network Infrastructure</div><div class="tags"><span class="tag">Cisco Packet Tracer</span><span class="tag">VLANs</span><span class="tag">L3 Switching</span><span class="tag">Subnetting</span><span class="tag">RIP v2</span></div></div>
+    <div class="sc reveal d1"><div class="sc-cat">Cybersecurity</div><div class="sc-title">Security &amp; Pen Testing</div><div class="tags"><span class="tag">Kali Linux</span><span class="tag">Metasploit</span><span class="tag">Nmap</span><span class="tag">Hydra</span><span class="tag">Burp Suite</span><span class="tag">VirtualBox</span></div></div>
+    <div class="sc reveal d2"><div class="sc-cat">Tools &amp; Other</div><div class="sc-title">Dev Tools &amp; Data</div><div class="tags"><span class="tag">Git/GitHub</span><span class="tag">VS Code</span><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">LaTeX</span><span class="tag">SolidWorks</span></div></div>
+    <div class="sc reveal"><div class="sc-cat">Professional</div><div class="sc-title">Core Skills</div><div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">Java</span><span class="tag">MS Word</span><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">Problem Solving</span><span class="tag">Teamwork</span><span class="tag">Adaptability</span></div></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="sw" id="projects">
+  <div class="sh reveal"><span class="sh-num">04 &#x2014; Projects</span><h2 class="sh-title">Selected Work</h2><div class="sh-line"></div></div>
+  <div class="plist">
+
+    <div class="pc reveal">
+      <div class="p-num">001</div>
+      <div class="pb">
+        <h3 class="p-name">Embeera Energy</h3>
+        <p class="p-desc">WhatsApp-style real-time messaging mobile app built with React Native and Expo. Deep blue &amp; gold branding, Firebase-backed messaging, community Circles, and an integrated AI assistant.</p>
+        <div class="p-stack"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Firebase</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="pm"><div class="p-status active">&#x25CF; Active Dev</div></div>
+    </div>
+
+    <div class="pc reveal">
+      <div class="p-num">002</div>
+      <div class="pb">
+        <h3 class="p-name">Music Streaming SaaS</h3>
+        <p class="p-desc">Full-stack music streaming platform with user authentication, playlist management, media playback controls, and a now-playing bar. Artist revenue sharing and Flutterwave MTN/Airtel payment integration.</p>
+        <div class="p-stack"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">Flutterwave</span><span class="tag">JWT</span></div>
+      </div>
+      <div class="pm"><div class="p-status done">&#x25CF; Completed</div></div>
+    </div>
+
+    <div class="pc reveal">
+      <div class="p-num">003</div>
+      <div class="pb">
+        <h3 class="p-name">ChatWave &#x2014; Real-Time Messenger</h3>
+        <p class="p-desc">WhatsApp-style web messaging platform with Socket.io-powered live chat, WebRTC video calls, and Anthropic API integration for AI-assisted conversations. Full-stack, production-ready.</p>
+        <div class="p-stack"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Socket.io</span><span class="tag">WebRTC</span><span class="tag">Anthropic API</span></div>
+      </div>
+      <div class="pm"><div class="p-status done">&#x25CF; Completed</div></div>
+    </div>
+
+    <div class="pc reveal">
+      <div class="p-num">004</div>
+      <div class="pb">
+        <h3 class="p-name">UCU Innovators Hub</h3>
+        <p class="p-desc">Full-stack web platform delivered across five academic milestones. Analytics dashboards with Recharts, JWT-secured REST endpoints, MySQL/Sequelize ORM, and a React + Tailwind CSS frontend.</p>
+        <div class="p-stack"><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">Recharts</span><span class="tag">JWT</span></div>
+      </div>
+      <div class="pm"><div class="p-status done">&#x25CF; Completed</div></div>
+    </div>
+
+    <div class="pc reveal">
+      <div class="p-num">005</div>
+      <div class="pb">
+        <h3 class="p-name">Emergency Response Platform</h3>
+        <p class="p-desc">Uber-style emergency medical services app for the Ugandan market. Real-time dispatch, Firebase live tracking, Google Maps routing, Agora video calls, and Twilio SMS alerts. Full product spec and business model canvas delivered.</p>
+        <div class="p-stack"><span class="tag">React Native</span><span class="tag">Firebase</span><span class="tag">Node.js</span><span class="tag">Google Maps</span><span class="tag">Agora</span><span class="tag">Twilio</span></div>
+      </div>
+      <div class="pm"><div class="p-status wip">&#x25C6; In Progress</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sw" id="contact">
+  <div class="sh reveal"><span class="sh-num">05 &#x2014; Contact</span><h2 class="sh-title">Get in Touch</h2><div class="sh-line"></div></div>
+  <div class="cgrid">
+    <div class="reveal">
+      <h3 class="c-head">Let&#x2019;s build<br><em>something</em><br>together.</h3>
+      <p class="c-sub">Open to collaborations, freelance projects, and opportunities. Based in Lokapel Village, Kaloya Parish, Nabilatuk Sub-county, Nabilatuk District, Uganda &#x2014; available remotely. References are available on request from academic and community mentors.</p>
+      <a href="max kocho.cv" download class="btn btn-gold">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV
+      </a>
+    </div>
+    <div class="clinks reveal d2">
+      <a class="clink" href="https://github.com/kochomax795-op" target="_blank">
+        <div class="cl-l"><span class="cl-name">GitHub</span><span class="cl-h">kochomax795-op</span></div>
+        <span class="cl-a">&#x2192;</span>
+      </a>
+      <a class="clink" href="mailto:kochomax759@gmail.com">
+        <div class="cl-l"><span class="cl-name">Email</span><span class="cl-h">kochomax759@gmail.com</span></div>
+        <span class="cl-a">&#x2192;</span>
+      </a>
+      <a class="clink" href="tel:+256781418243">
+        <div class="cl-l"><span class="cl-name">Phone</span><span class="cl-h">+256 781 418 243</span></div>
+        <span class="cl-a">&#x2192;</span>
+      </a>
+      <a class="clink" href="https://www.linkedin.com/in/max-kocho-405bb1407" target="_blank">
+        <div class="cl-l"><span class="cl-name">LinkedIn</span><span class="cl-h">Kocho Max</span></div>
+        <span class="cl-a">&#x2192;</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fl">Built by <strong>Kocho Max</strong> &#xB7; AJIJIM TECH SOLUTIONS LTD</div>
+  <div class="fr"><span>&#xA9; 2026</span> &#xB7; Nabilatuk, Uganda</div>
+</footer>
+
+<script>
+const btn=document.getElementById('themeToggle'),html=document.documentElement;
+const saved=localStorage.getItem('ajijim-theme')||'light';
+html.setAttribute('data-theme',saved);btn.textContent=saved==='dark'?'Light':'Dark';
+btn.addEventListener('click',()=>{
+  const next=html.getAttribute('data-theme')==='dark'?'light':'dark';
+  html.setAttribute('data-theme',next);localStorage.setItem('ajijim-theme',next);
+  btn.textContent=next==='dark'?'Light':'Dark';
+});
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*70);obs.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+});
+const nav=document.querySelector('nav');
+window.addEventListener('scroll',()=>{nav.style.padding=window.scrollY>60?'0.9rem 4rem':'1.4rem 4rem';});
+</script>
+</body>
+</html>
